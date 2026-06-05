@@ -1,0 +1,445 @@
+:root {
+  --apod-gray: #f4f4ff;
+  --background: hsl(0deg 0% 100%);
+  --foreground: hsl(0deg 0% 9%);
+
+  --color-text-muted: hsl(0deg 0% 50%);
+
+  --border-color: hsl(0deg 0% 87%);
+  /* Semi-transparent border that adapts to whatever sits behind it. */
+  --border-translucent: hsl(0deg 0% 9% / 0.12);
+  /* Soft elevation shadow. */
+  --shadow-soft:
+    0 1px 2px hsl(0deg 0% 0% / 0.06), 0 2px 8px hsl(0deg 0% 0% / 0.08);
+  /* Reusable translucent ring + soft shadow combo. */
+  --ring-shadow: 0 0 0 1px var(--border-translucent), var(--shadow-soft);
+  /* Light-grey translucent "frosted glass" surface + its blur. */
+  --surface: hsl(0deg 0% 90% / 0.7);
+  --surface-blur: blur(12px);
+
+  --space-0-25: 0.25rem;
+  --space-0-5: 0.5rem;
+  --space-0-75: 0.75rem;
+  --space-1: 1rem;
+  --space-1-5: 1.5rem;
+  --space-2: 2rem;
+  --space-2-5: 2.5rem;
+  --space-3: 3rem;
+
+  --baseline: var(--space-0-5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: hsl(0deg 0% 4%);
+    --foreground: hsl(0deg 0% 93%);
+
+    --border-color: hsl(0deg 0% 27%);
+    --border-translucent: hsl(0deg 0% 93% / 0.14);
+    --shadow-soft:
+      0 1px 2px hsl(0deg 0% 0% / 0.5), 0 2px 8px hsl(0deg 0% 0% / 0.6);
+    --surface: hsl(0deg 0% 50% / 0.3);
+  }
+}
+
+html {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: nimbus-roman, serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: normal;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* butten reset */
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+
+/* Reusable frosted-glass surface: light-grey translucent fill + backdrop blur. */
+.surface {
+  background-color: var(--surface);
+  -webkit-backdrop-filter: var(--surface-blur);
+  backdrop-filter: var(--surface-blur);
+}
+
+/* Reusable circular icon button. */
+.iconButton {
+  cursor: pointer;
+  width: calc(var(--baseline) * 5);
+  height: calc(var(--baseline) * 5);
+  aspect-ratio: 1;
+  /* margin: calc(var(--space-0-5) * -1); */
+  border-radius: 9999px;
+  color: var(--foreground);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+.date {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  /* gap: var(--space-1-5); */
+}
+
+.contentHeader {
+  position: relative;
+}
+
+.contentBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  padding: var(--space-1-5);
+  background-color: var(--background);
+  /* Lift above the sticky media so it scrolls over it (header stays on top). */
+  position: relative;
+  z-index: 1;
+}
+
+.contentDescription {
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  position: relative;
+}
+
+.header {
+  display: flex;
+  gap: var(--space-1-5);
+  justify-content: center;
+  /* grid-template-columns: 1fr max-content; */
+
+  /* position: fixed;
+  top: 0;
+  left: 0;
+  right: 0; */
+  padding: var(--space-1-5);
+  z-index: 10;
+  /* background: var(--background); */
+}
+
+.headerOverlay {
+  position: sticky;
+  top: 0;
+  justify-content: space-between;
+}
+
+.controls {
+  display: flex;
+  justify-content: end;
+  border-radius: 9999px;
+  gap: 1px;
+  /* gap- */
+  /* gap: var(--space-1-5); */
+}
+
+.controls-prev {
+  border-radius: 9999px 0 0 9999px;
+}
+
+.controls-next {
+  border-radius: 0 9999px 9999px 0;
+}
+
+.iconButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Overview / gallery */
+.overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: var(--space-3) var(--space-1-5);
+  align-items: baseline;
+  align-items: start;
+  padding: 0 var(--space-1-5) var(--space-1-5);
+}
+
+@media (width < 23rem) {
+  .overview {
+    grid-template-columns: 1fr;
+  }
+}
+
+.overviewItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
+.overviewThumb {
+  position: relative;
+  /* aspect-ratio: 3 / 2; */
+  overflow: hidden;
+  background: var(--border-color);
+  display: grid;
+}
+
+.overviewThumb img,
+.overviewThumb video {
+  /* width: 100%;
+  height: 100%; */
+  /* object-fit: cover; */
+  transition: transform 0.4s ease;
+  grid-area: 1 / 1;
+}
+
+/* Match the global img sizing so a video poster fills the tile like an image. */
+.overviewThumb video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.overviewItem:hover .overviewThumb img,
+.overviewItem:hover .overviewThumb video {
+  transform: scale(1.04);
+}
+
+.overviewPlaceholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.videoBadge {
+  grid-area: 1 / 1;
+  place-self: center;
+  padding: var(--space-1);
+  border-radius: 9999px;
+}
+
+.overviewMeta h2 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.copyright {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.error {
+  color: hsl(0deg 84% 60%);
+  text-align: center;
+  padding: 2rem;
+}
+
+.button {
+  border-radius: 9999px;
+  padding: 0.5rem var(--space-1-5);
+  color: var(--foreground);
+  /* border: 1px solid var(--border-color); */
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.loadMore {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-1-5) var(--space-1-5) var(--space-3);
+}
+
+.imageContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - calc(var(--baseline) * 23));
+  /* Pin the media to the top so the content body can scroll over it. */
+  /* position: sticky;
+  top: 0; */
+  transition: opacity 0.3s ease-out;
+}
+
+.mediaSwap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.mediaSwap > * {
+  grid-area: 1 / 1;
+  justify-self: center;
+  align-self: center;
+}
+
+.transitionImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.apodImage {
+  max-height: calc(100vh - calc(var(--baseline) * 23));
+  width: auto;
+  margin: 0 auto;
+}
+
+/* Pinned to the browser's top edge by JS once the image scrolls up to it,
+   while staying horizontally centered. The content body (z-index 1) scrolls
+   over it. */
+.apodImagePinned {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+.loading,
+.error {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  justify-content: center;
+  align-items: center;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - calc(var(--space-1-5) * 4));
+}
+
+/* Shapes are stacked in one spot and revealed one-by-one via staggered delays.
+   The full cycle (--cycle) is set inline in App.vue as shapeStep * shape count,
+   so adding shapes needs no change here. */
+.loaderShapes {
+  display: grid;
+  place-items: center;
+  width: var(--space-2-5);
+  height: var(--space-2-5);
+  display: grid;
+  place-items: center;
+  animation: rotate 5s linear infinite;
+}
+
+.loaderShape {
+  grid-area: 1 / 1;
+  width: var(--space-1-5);
+  height: var(--space-1-5);
+  /* width: 100%;
+  height: 100%; */
+  fill: var(--foreground);
+  opacity: 0;
+  animation: shapeCycle var(--cycle) ease-in-out infinite;
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shapeCycle {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  3% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  7% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  11% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loaderShape {
+    animation-timing-function: steps(1, end);
+    transform: none;
+  }
+}
+
+.videoContainer {
+  width: 100%;
+  max-width: 800px;
+  display: grid;
+  place-items: center;
+}
+
+.videoContainer iframe {
+  width: 100%;
+  height: 450px;
+  border: none;
+}
+
+.apodVideo {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - calc(var(--baseline) * 23));
+}
+
+/* Fade transition for media swap */
+.fade-enter-active,
+.fade-leave-active,
+.fade-appear-active {
+  transition: opacity 500ms ease;
+}
+
+.fade-enter-from,
+.fade-leave-to,
+.fade-appear-from {
+  opacity: 0;
+}

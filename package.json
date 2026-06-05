@@ -1,0 +1,28 @@
+{
+  "name": "apod-25-vue",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "vue",
+    "nasa",
+    "apod",
+    "astronomy"
+  ],
+  "author": "",
+  "license": "ISC",
+  "description": "NASA Astronomy Picture of the Day viewer built with Vue.js",
+  "dependencies": {
+    "@phosphor-icons/vue": "^2.2.1",
+    "vue": "^3.5.18"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "vite": "^5.4.19"
+  }
+}
